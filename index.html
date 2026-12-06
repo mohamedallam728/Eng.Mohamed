@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد | مهندس محمد عبدالحميد</title>
+    
+    <!-- Google Fonts: Cairo, Amiri & Cinzel for luxury Arabic & English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@300;400;600;700;800;900&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for sleek engineering & celebration icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Canvas Confetti for celebratory gold bursts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom Tailwind Configuration & Luxury Gold Utilities -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#08080a',
+                        charcoal: '#121216',
+                        gold: {
+                            light: '#f9e79f',
+                            DEFAULT: '#d4af37',
+                            dark: '#996515',
+                            shimmer: '#fff3b0'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Luxury Styling */
+        body {
+            background-color: #08080a;
+            color: #f4f4f6;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Metallic Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(
+                135deg,
+                #bf953f 0%,
+                #fcf6ba 25%,
+                #b38728 50%,
+                #fbf5b7 75%,
+                #aa771c 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Luxury Gold Border & Glass Card */
+        .gold-glass-card {
+            background: linear-gradient(145deg, rgba(22, 22, 28, 0.85), rgba(10, 10, 14, 0.92));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(252, 246, 186, 0.15);
+        }
+
+        .gold-glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(252, 246, 186, 0.25);
+        }
+
+        /* Gold Metallic Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa7c11 100%);
+            background-size: 200% auto;
+            color: #08080a;
+            transition: all 0.35s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.55);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0px);
+        }
+
+        /* Subtle Electrical Circuit & Architectural Grid Overlay */
+        .blueprint-bg {
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Candle Flame Animation */
+        .flame {
+            width: 16px;
+            height: 28px;
+            background: radial-gradient(ellipse at bottom, #fff 0%, #ffeb3b 35%, #ff9800 75%, rgba(255, 87, 34, 0) 100%);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 18px #ff9800, 0 0 35px #ffeb3b;
+            animation: flicker 0.15s infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+            100% { transform: scale(1.06, 0.95) rotate(2deg); opacity: 1; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#996515, #d4af37);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="blueprint-bg min-h-screen selection:bg-gold selection:text-obsidian">
+
+    <!-- Ambient Gold Particles Canvas -->
+    <canvas id="gold-particles" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- ========================================== -->
+    <!-- 1. PASSWORD GATE OVERLAY SCREEN            -->
+    <!-- ========================================== -->
+    <div id="password-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/95 backdrop-blur-xl transition-all duration-700">
+        <div id="gate-card" class="gold-glass-card w-full max-w-md rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+            <!-- Top decorative gold bar -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+            
+            <!-- Electrical Engineering Bolt Emblem -->
+            <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-gold/20 to-gold/5 border border-gold/40 flex items-center justify-center shadow-lg animate-float">
+                <i class="fa-solid fa-bolt text-3xl text-gold"></i>
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-gold/10 text-gold border border-gold/30 mb-3">
+                دعوة خاصة جداً • VIP
+            </span>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                أهلاً يا <span class="text-gold-gradient">هندسة</span>
+            </h1>
+            <p class="text-gray-400 text-sm sm:text-base mb-7 leading-relaxed">
+                الصفحة دي متصممة مخصوص عشانك يا <strong class="text-gold-light">باشمهندس محمد عبدالحميد</strong>.. اكتب كلمة السر السرية عشان تفتح المفاجأة!
+            </p>
+
+            <!-- Password Form -->
+            <form id="password-form" class="space-y-4">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="password-input" 
+                        autocomplete="off"
+                        placeholder="اكتب الكلمة السرية هنا..."
+                        class="w-full px-5 py-4 rounded-2xl bg-black/60 border border-gold/35 text-white placeholder-gray-500 text-center text-lg font-bold focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all"
+                    >
+                    <button type="button" id="toggle-hint" title="تلميح" class="absolute left-4 top-1/2 -translate-y-1/2 text-gold/60 hover:text-gold transition-colors p-2">
+                        <i class="fa-solid fa-key"></i>
+                    </button>
+                </div>
+
+                <!-- Error / Hint Message Box -->
+                <div id="gate-feedback" class="min-h-[24px] text-sm font-semibold transition-all duration-300"></div>
+
+                <button 
+                    type="submit" 
+                    class="btn-gold w-full py-4 rounded-2xl font-extrabold text-lg flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>افتح المفاجأة</span>
+                    <i class="fa-solid fa-unlock-keyhole"></i>
+                </button>
+            </form>
+
+            <p class="mt-6 text-xs text-gray-500 font-cinzel tracking-widest uppercase">
+                ELECTRICAL ENG. • MOHAMED ABDELHAMID
+            </p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN BIRTHDAY EXPERIENCE (HIDDEN INITIALLY) -->
+    <!-- ========================================== -->
+    <main id="main-content" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 opacity-0 translate-y-6 transition-all duration-1000 hidden">
+        
+        <!-- Top Celebration Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-10">
+            <div class="flex items-center gap-2.5 bg-charcoal/80 border border-gold/25 px-4 py-2 rounded-full">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold animate-ping"></span>
+                <span class="text-xs sm:text-sm font-semibold text-gold-light">احتفال خاص • 3 مايو 2023 - للأبد</span>
+            </div>
+
+            <button 
+                id="celebrate-btn" 
+                class="px-5 py-2.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-light text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer active:scale-95"
+            >
+                <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
+                <span>احتفل تاني!</span>
+            </button>
+        </div>
+
+        <!-- HERO HEADER SECTION -->
+        <header class="text-center mb-14 sm:mb-20 relative">
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-gold/10 via-gold/20 to-gold/10 border border-gold/40 mb-6 shadow-lg">
+                <i class="fa-solid fa-sparkles text-gold text-sm"></i>
+                <span class="text-gold-light font-bold text-sm sm:text-base tracking-wide">عيد ميلاد سعيد</span>
+                <i class="fa-solid fa-sparkles text-gold text-sm"></i>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black mb-4 leading-tight">
+                <span class="block text-white text-2xl sm:text-3xl font-bold mb-2 opacity-90">كل سنة وأنت طيب يا</span>
+                <span class="text-gold-gradient drop-shadow-[0_4px_24px_rgba(212,175,55,0.25)]">
+                    باشمهندس محمد عبدالحميد
+                </span>
+            </h1>
+
+            <div class="inline-block mt-3 px-6 py-2 rounded-full bg-gold/15 border border-gold/40 text-gold-light text-sm sm:text-base font-extrabold shadow-md">
+                ⚡ باشمهندس كهربا المستقبل ⚡
+            </div>
+
+            <p class="font-cinzel text-gold/80 text-xs sm:text-base tracking-[0.25em] uppercase font-semibold mt-3">
+                FUTURE ELECTRICAL ENGINEER
+            </p>
+
+            <!-- Decorative Divider -->
+            <div class="flex items-center justify-center gap-4 mt-8">
+                <div class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-gold/60"></div>
+                <i class="fa-solid fa-bolt text-gold text-xl"></i>
+                <div class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold/60"></div>
+            </div>
+        </header>
+
+        <!-- LIVE FRIENDSHIP TIMER SECTION -->
+        <section class="mb-14 sm:mb-20" aria-label="عداد الصداقة">
+            <div class="gold-glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <!-- Corner Accents -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-gold/10 rounded-bl-full pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-gold/10 rounded-tr-full pointer-events-none"></div>
+
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center gap-2 text-gold text-sm font-bold mb-2">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>منذ أول يوم عرفتك فيه • 3 مايو 2023</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                        عداد الجدعنة والأخوّة شغال بالثانية
+                    </h2>
+                    <p class="text-gray-400 text-sm mt-1">
+                        كل ثانية بتعدي بتأكد إن معرفتك مكسب حقيقي وفرق كبير في حياتي
+                    </p>
+                </div>
+
+                <!-- Timer Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4" id="timer-grid">
+                    <!-- Years -->
+                    <div class="bg-black/60 border border-gold/30 rounded-2xl p-4 sm:p-5 text-center transform hover:-translate-y-1 transition-transform">
+                        <div id="t-years" class="text-3xl sm:text-4xl font-black text-gold-gradient tabular-nums">0</div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-300 mt-1">سنة</div>
+                    </div>
+                    <!-- Months -->
+                    <div class="bg-black/60 border border-gold/30 rounded-2xl p-4 sm:p-5 text-center transform hover:-translate-y-1 transition-transform">
+                        <div id="t-months" class="text-3xl sm:text-4xl font-black text-gold-gradient tabular-nums">0</div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-300 mt-1">شهر</div>
+                    </div>
+                    <!-- Days -->
+                    <div class="bg-black/60 border border-gold/30 rounded-2xl p-4 sm:p-5 text-center transform hover:-translate-y-1 transition-transform">
+                        <div id="t-days" class="text-3xl sm:text-4xl font-black text-gold-gradient tabular-nums">0</div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-300 mt-1">يوم</div>
+                    </div>
+                    <!-- Hours -->
+                    <div class="bg-black/60 border border-gold/30 rounded-2xl p-4 sm:p-5 text-center transform hover:-translate-y-1 transition-transform">
+                        <div id="t-hours" class="text-3xl sm:text-4xl font-black text-gold-gradient tabular-nums">00</div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-300 mt-1">ساعة</div>
+                    </div>
+                    <!-- Minutes -->
+                    <div class="bg-black/60 border border-gold/30 rounded-2xl p-4 sm:p-5 text-center transform hover:-translate-y-1 transition-transform">
+                        <div id="t-minutes" class="text-3xl sm:text-4xl font-black text-gold-gradient tabular-nums">00</div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-300 mt-1">دقيقة</div>
+                    </div>
+                    <!-- Seconds -->
+                    <div class="bg-gradient-to-b from-gold/20 to-black/80 border border-gold/60 rounded-2xl p-4 sm:p-5 text-center transform hover:-translate-y-1 transition-transform shadow-[0_0_20px_rgba(212,175,55,0.15)]">
+                        <div id="t-seconds" class="text-3xl sm:text-4xl font-black text-gold-light tabular-nums">00</div>
+                        <div class="text-xs sm:text-sm font-bold text-gold mt-1">ثانية</div>
+                    </div>
+                </div>
+
+                <!-- Total Days Summary Pill -->
+                <div class="mt-6 text-center">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-gray-300">
+                        إجمالي الأيام مع بعض: <strong id="total-days-count" class="text-gold font-extrabold">0</strong> يوم من المواقف الحلوة والضحك والجدعنة
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- HEARTFELT BIRTHDAY MESSAGE & INTERACTIVE CANDLE SECTION -->
+        <section class="mb-14 sm:mb-20" aria-label="رسالة التهنئة">
+            <div class="gold-glass-card rounded-3xl p-7 sm:p-12 relative">
+                <!-- Quote Icon -->
+                <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/35 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-envelope-open-text text-2xl text-gold"></i>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gold-light mb-6">
+                    رسالة من القلب يا هندسة..
+                </h2>
+
+                <div class="space-y-5 text-gray-200 text-base sm:text-lg leading-loose font-medium">
+                    <p>
+                        كل سنة وأنت طيب وبألف خير وصحة وسعادة يا <span class="text-gold font-bold">باشمهندس محمد</span>! 
+                        النهاردة مش مجرد يوم عادي، النهاردة عيد ميلاد أطيب وأجدع شخصية عرفتها وأشطر طالب في هندسة كهربا.
+                    </p>
+                    <p>
+                        لو رجعنا بالوقت لـ <span class="text-gold-light font-bold underline decoration-gold/40 underline-offset-4">يوم 3 مايو 2023</span>، 
+                        هتلاقي إن ده كان واحد من أحلى الأيام اللي ربنا كرمني فيها بمعرفتك. من أول يوم وأنت دايماً مثال للرجولة، 
+                        والذوق، والقلب النضيف، والصاحب اللي بيتسند عليه في أي وقت وفي أي موقف.
+                    </p>
+                    <p>
+                        بتمنالك في سنتك الجديدة كل التوفيق والامتياز في دراستك في هندسة كهربا، وإنك تقفّل كل المواد والـ Circuits والـ Power والمشاريع بأعلى التقديرات، 
+                        وتتخرج بأعلى امتياز وتكون أكبر وأنجح مهندس كهربا قد الدنيا. ربنا يوفقك في كل خطوة، ويديم عليك راحة البال، 
+                        ويحققلك كل اللي نفسك فيه، وتفضل دايماً منور حياة كل اللي حواليك بروحك الحلوة وطاقتك الإيجابية.
+                    </p>
+                    <p class="text-gold-light font-bold text-lg sm:text-xl pt-2">
+                        عقبال مليون سنة يا صاحبي وأنت في أعلى المراتب دايماً! 🥂⚡✨
+                    </p>
+                </div>
+
+                <!-- Interactive Birthday Candle Widget -->
+                <div class="my-8 p-6 rounded-2xl bg-black/50 border border-gold/25 flex flex-col items-center justify-center text-center">
+                    <div class="relative flex flex-col items-center mb-3 pt-4">
+                        <!-- Flame -->
+                        <div id="candle-flame" class="flame transition-all duration-300 mb-1"></div>
+                        <!-- Smoke when blown out -->
+                        <div id="candle-smoke" class="hidden text-gray-400 text-xs animate-bounce mb-1">💨 أمنيتك وصلت السما يا هندسة!</div>
+                        <!-- Candle Body -->
+                        <div class="w-4 h-12 rounded-t-md bg-gradient-to-b from-gold-light via-gold to-gold-dark border border-gold/60 shadow-md"></div>
+                    </div>
+                    <button id="blow-candle-btn" type="button" class="px-6 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/45 text-gold-light font-bold text-sm transition-all cursor-pointer active:scale-95">
+                        <i class="fa-solid fa-cake-candles text-gold ml-1"></i>
+                        <span id="candle-btn-text">اطفي الشمعة واتمنى أمنية</span>
+                    </button>
+                </div>
+
+                <!-- Signature Block -->
+                <div class="mt-8 pt-6 border-t border-gold/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs text-gray-400 mb-1">مع خالص التمنيات والحب،</p>
+                        <p class="font-amiri text-2xl sm:text-3xl text-gold-gradient font-bold">
+                            اخوك وصاحبك محمد علاء الدين
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-gold/70 text-sm">
+                        <i class="fa-solid fa-shield-heart text-gold"></i>
+                        <span>صداقة للأبد • Since 03.05.2023</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMORIES PHOTO GALLERY SECTION -->
+        <section class="mb-14 sm:mb-20" aria-label="ألبوم الذكريات">
+            <div class="gold-glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold/10 text-gold text-xs font-bold border border-gold/30 mb-3">
+                        <i class="fa-solid fa-camera-retro"></i>
+                        <span>لقطات لا تُنسى</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                        ألبوم ذكريات <span class="text-gold-gradient">الباشمهندس</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm mt-1">
+                        اضغط على أي صورة عشان تشوفها بالحجم الكامل
+                    </p>
+                </div>
+
+                <!-- 11 Photos Responsive Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="memories-grid"></div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-6 pb-8 border-t border-gold/15 text-gray-500 text-xs sm:text-sm">
+            <p class="mb-1">
+                صُنع بكل حب وتقدير مخصوص لعيد ميلاد <span class="text-gold font-bold">باشمهندس محمد عبدالحميد</span>
+            </p>
+            <p class="font-cinzel text-[11px] tracking-widest text-gold/60">
+                SINCE MAY 3, 2023 • FOREVER BROTHERS
+            </p>
+        </footer>
+    </main>
+
+    <!-- LIGHTBOX MODAL FOR ENLARGED PHOTOS -->
+    <div id="photo-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="relative max-w-2xl w-full gold-glass-card rounded-3xl p-4 sm:p-6 text-center">
+            <button id="close-lightbox" class="absolute -top-3 -left-3 w-10 h-10 rounded-full btn-gold flex items-center justify-center font-bold text-lg shadow-xl cursor-pointer" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="rounded-2xl overflow-hidden bg-black/70 border border-gold/30 max-h-[72vh] flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="صورة مكبرة" class="max-h-[70vh] w-auto object-contain">
+            </div>
+            <p id="lightbox-caption" class="mt-4 text-gold-light font-bold text-base sm:text-lg"></p>
+            <div class="flex items-center justify-center gap-4 mt-4">
+                <button id="prev-photo" class="px-4 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-light text-sm font-bold cursor-pointer">
+                    <i class="fa-solid fa-arrow-right ml-1"></i> السابقة
+                </button>
+                <button id="next-photo" class="px-4 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-light text-sm font-bold cursor-pointer">
+                    التالية <i class="fa-solid fa-arrow-left mr-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC & INTERACTIVITY           -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Elements Reference
+            const passwordGate = document.getElementById('password-gate');
+            const gateCard = document.getElementById('gate-card');
+            const passwordForm = document.getElementById('password-form');
+            const passwordInput = document.getElementById('password-input');
+            const gateFeedback = document.getElementById('gate-feedback');
+            const toggleHintBtn = document.getElementById('toggle-hint');
+            const mainContent = document.getElementById('main-content');
+            const celebrateBtn = document.getElementById('celebrate-btn');
+
+            // 2. Password Validation Logic ("مفسفرة", "مفسفره", "المفسفرة", "المفسفره")
+            const VALID_PASSWORDS = ['مفسفرة', 'مفسفره', 'المفسفرة', 'المفسفره'];
+
+            function fireGoldConfetti() {
+                if (typeof confetti === 'function') {
+                    const colors = ['#d4af37', '#fcf6ba', '#aa771c', '#ffffff'];
+                    confetti({
+                        particleCount: 90,
+                        spread: 75,
+                        origin: { y: 0.6 },
+                        colors: colors
+                    });
+                    setTimeout(() => {
+                        confetti({
+                            particleCount: 60,
+                            angle: 60,
+                            spread: 55,
+                            origin: { x: 0 },
+                            colors: colors
+                        });
+                        confetti({
+                            particleCount: 60,
+                            angle: 120,
+                            spread: 55,
+                            origin: { x: 1 },
+                            colors: colors
+                        });
+                    }, 250);
+                }
+            }
+
+            // Hint button click
+            toggleHintBtn.addEventListener('click', () => {
+                gateFeedback.className = 'min-h-[24px] text-sm font-semibold text-gold-light';
+                gateFeedback.textContent = 'تلميح: كلمة سر مشهورة بينا أولها حرف الميم 😉';
+                passwordInput.focus();
+            });
+
+            // Handle Form Submit
+            passwordForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const enteredValue = passwordInput.value.trim();
+
+                if (VALID_PASSWORDS.includes(enteredValue)) {
+                    gateFeedback.className = 'min-h-[24px] text-sm font-bold text-emerald-400';
+                    gateFeedback.innerHTML = '<i class="fa-solid fa-circle-check ml-1"></i> صح يا هندسة! جاري فتح المفاجأة...';
+                    
+                    fireGoldConfetti();
+
+                    setTimeout(() => {
+                        passwordGate.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                        mainContent.classList.remove('hidden');
+                        
+                        void mainContent.offsetWidth;
+                        mainContent.classList.remove('opacity-0', 'translate-y-6');
+                        
+                        setTimeout(() => {
+                            passwordGate.style.display = 'none';
+                            fireGoldConfetti();
+                        }, 650);
+                    }, 500);
+                } else {
+                    gateCard.classList.remove('animate-shake');
+                    void gateCard.offsetWidth;
+                    gateCard.classList.add('animate-shake');
+
+                    gateFeedback.className = 'min-h-[24px] text-sm font-bold text-amber-400';
+                    if (enteredValue === '') {
+                        gateFeedback.textContent = 'اكتب كلمة السر الأول يا هندسة! 😄';
+                    } else {
+                        gateFeedback.textContent = 'لأ مش دي الكلمة السرية يا هندسة.. ركز وحاول تاني! 😅';
+                    }
+                    passwordInput.select();
+                }
+            });
+
+            // Extra Celebration Button
+            celebrateBtn.addEventListener('click', fireGoldConfetti);
+
+            // 3. Real-Time Friendship Counter since May 3, 2023 (3 مايو 2023)
+            const startDate = new Date(2023, 4, 3, 0, 0, 0);
+
+            const elYears = document.getElementById('t-years');
+            const elMonths = document.getElementById('t-months');
+            const elDays = document.getElementById('t-days');
+            const elHours = document.getElementById('t-hours');
+            const elMinutes = document.getElementById('t-minutes');
+            const elSeconds = document.getElementById('t-seconds');
+            const elTotalDays = document.getElementById('total-days-count');
+
+            function updateFriendshipTimer() {
+                const now = new Date();
+                const diffMs = Math.max(0, now - startDate);
+                const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                elTotalDays.textContent = totalDays.toLocaleString('ar-EG');
+
+                let years = now.getFullYear() - startDate.getFullYear();
+                let months = now.getMonth() - startDate.getMonth();
+                let days = now.getDate() - startDate.getDate();
+                let hours = now.getHours() - startDate.getHours();
+                let minutes = now.getMinutes() - startDate.getMinutes();
+                let seconds = now.getSeconds() - startDate.getSeconds();
+
+                if (seconds < 0) {
+                    seconds += 60;
+                    minutes--;
+                }
+                if (minutes < 0) {
+                    minutes += 60;
+                    hours--;
+                }
+                if (hours < 0) {
+                    hours += 24;
+                    days--;
+                }
+                if (days < 0) {
+                    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                    days += prevMonth.getDate();
+                    months--;
+                }
+                if (months < 0) {
+                    months += 12;
+                    years--;
+                }
+
+                elYears.textContent = years;
+                elMonths.textContent = months;
+                elDays.textContent = days;
+                elHours.textContent = String(hours).padStart(2, '0');
+                elMinutes.textContent = String(minutes).padStart(2, '0');
+                elSeconds.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateFriendshipTimer();
+            setInterval(updateFriendshipTimer, 1000);
+
+            // 4. Interactive Birthday Candle Blow-Out
+            const blowCandleBtn = document.getElementById('blow-candle-btn');
+            const candleFlame = document.getElementById('candle-flame');
+            const candleSmoke = document.getElementById('candle-smoke');
+            const candleBtnText = document.getElementById('candle-btn-text');
+            let candleLit = true;
+
+            blowCandleBtn.addEventListener('click', () => {
+                if (candleLit) {
+                    candleFlame.classList.add('opacity-0', 'scale-0');
+                    candleSmoke.classList.remove('hidden');
+                    candleBtnText.textContent = 'ولّع الشمعة تاني 🔥';
+                    candleLit = false;
+                    fireGoldConfetti();
+                } else {
+                    candleFlame.classList.remove('opacity-0', 'scale-0');
+                    candleSmoke.classList.add('hidden');
+                    candleBtnText.textContent = 'اطفي الشمعة واتمنى أمنية';
+                    candleLit = true;
+                }
+            });
+
+            // 5. Ambient Floating Gold Dust Particles Background
+            const canvas = document.getElementById('gold-particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class GoldParticle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.speedY = -(Math.random() * 0.4 + 0.15);
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.opacity = Math.random() * 0.6 + 0.15;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < -10) {
+                        this.y = canvas.height + 10;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 55; i++) {
+                particles.push(new GoldParticle());
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            // 6. Photo Gallery (11 Photos with automatic .jpg/.jpeg fallback) & Lightbox
+            const photosData = [
+                { src: '1.jpeg', caption: 'مود المذاكرة في الشتا والبطانية والسماعات 🎧❄️' },
+                { src: '2.jpeg', caption: 'الشياكة والهيبة بالثوب والشماغ يا هندسة ✨' },
+                { src: '3.jpeg', caption: 'سيلفي الروقان في الخروجة 😎' },
+                { src: '4.jpeg', caption: 'أحلى طلة في العربية 🚗⚡' },
+                { src: '5.jpeg', caption: 'لقطة جميلة مع الوالد ربنا يبارك في عمره 🤍' },
+                { src: '6.jpg', fallback: '6.jpeg', caption: 'أحلى لقطة مع أخوك الغالي 🤍👑' },
+                { src: '7.jpeg', caption: 'أجمل لحظات السكينة والروحانيات في المسجد 🕌✨' },
+                { src: '8.jpeg', caption: 'ريأكشن الباشمهندس لما يشوف مسألة Circuits صعبة 😂⚡' },
+                { src: '9.jpeg', caption: 'نظرة الثقة والهيبة تحت السما الصافية ☀️' },
+                { src: '10.jpeg', caption: 'أجدع صحبة وأحلى ذكريات من 3 مايو 2023 🤝❤️' },
+                { src: '11.jpeg', caption: 'نظرة الباشمهندس لما الدكتور يقول المحاضرة الجاية فيها كويز 🐱👀' }
+            ];
+
+            const memoriesGrid = document.getElementById('memories-grid');
+            const lightbox = document.getElementById('photo-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const closeLightboxBtn = document.getElementById('close-lightbox');
+            const prevPhotoBtn = document.getElementById('prev-photo');
+            const nextPhotoBtn = document.getElementById('next-photo');
+            let currentPhotoIndex = 0;
+
+            photosData.forEach((photo, idx) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-item group relative rounded-2xl overflow-hidden border border-gold/30 bg-black/60 aspect-[3/4] cursor-pointer shadow-lg hover:border-gold transition-all';
+
+                const img = document.createElement('img');
+                img.src = photo.src;
+                img.alt = `ذكريات الباشمهندس ${idx + 1}`;
+                img.className = 'w-full h-full object-cover group-hover:scale-110 transition-transform duration-500';
+                img.loading = 'lazy';
+
+                // Smart fallback between .jpg and .jpeg, then placeholder if still missing
+                img.onerror = function () {
+                    if (photo.fallback && !this.dataset.triedFallback) {
+                        this.dataset.triedFallback = 'true';
+                        this.src = photo.fallback;
+                        photo.src = photo.fallback;
+                    } else if (photo.src.endsWith('.jpeg') && !this.dataset.triedAltExt) {
+                        this.dataset.triedAltExt = 'true';
+                        const altSrc = photo.src.replace('.jpeg', '.jpg');
+                        this.src = altSrc;
+                        photo.src = altSrc;
+                    } else if (photo.src.endsWith('.jpg') && !this.dataset.triedAltExt) {
+                        this.dataset.triedAltExt = 'true';
+                        const altSrc = photo.src.replace('.jpg', '.jpeg');
+                        this.src = altSrc;
+                        photo.src = altSrc;
+                    } else {
+                        this.onerror = null;
+                        this.src = `https://placehold.co/400x530/121216/d4af37?text=${encodeURIComponent(photo.src)}`;
+                    }
+                };
+
+                const overlay = document.createElement('div');
+                overlay.className = 'absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex items-end p-3';
+
+                const captionEl = document.createElement('p');
+                captionEl.className = 'text-xs text-gold-light font-bold leading-snug';
+                captionEl.textContent = photo.caption;
+
+                overlay.appendChild(captionEl);
+                card.appendChild(img);
+                card.appendChild(overlay);
+                card.addEventListener('click', () => openLightbox(idx));
+                memoriesGrid.appendChild(card);
+            });
+
+            function openLightbox(index) {
+                currentPhotoIndex = (index + photosData.length) % photosData.length;
+                const item = photosData[currentPhotoIndex];
+                lightboxImg.src = item.src;
+                lightboxCaption.textContent = item.caption;
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+            }
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+            }
+
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            prevPhotoBtn.addEventListener('click', () => openLightbox(currentPhotoIndex - 1));
+            nextPhotoBtn.addEventListener('click', () => openLightbox(currentPhotoIndex + 1));
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowRight') openLightbox(currentPhotoIndex - 1);
+                    if (e.key === 'ArrowLeft') openLightbox(currentPhotoIndex + 1);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
